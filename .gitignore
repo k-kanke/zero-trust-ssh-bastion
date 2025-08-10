@@ -1,0 +1,37 @@
+# Go build
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Go mod cache
+vendor/
+
+# IDE / Editor settings
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# SSH / Secrets
+secrets/
+*.key
+*.pub
+*.pem
+*.crt
+
+# Logs
+*.log
+
+# Docker
+*.pid
+.env
+.env.*

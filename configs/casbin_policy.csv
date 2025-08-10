@@ -1,0 +1,12 @@
+# p, subject, env,    host,    act,   eft
+p, role:dev, dev,     *,       *,     allow
+p, role:dev, stg,     stg-*,   ssh,   allow
+p, role:dev, prd,     prd-*,   *,     deny
+
+p, role:sre, dev,     *,       *,     allow
+p, role:sre, stg,     *,       *,     allow
+p, role:sre, prd,     prd-*,   *,     allow
+
+# user -> role
+g, alice, role:dev
+g, bob,   role:sre

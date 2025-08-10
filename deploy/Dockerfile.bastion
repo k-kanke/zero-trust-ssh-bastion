@@ -1,0 +1,11 @@
+# Bastion
+FROM golang:1.22 as build
+WORKDIR /src
+COPY . .
+RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build go build -o /bin/bastion ./cmd/bastion
+
+FROM gcr.io/distroless/base-debian12
+COPY --from=build /bin/bastion /bastion
+ENV PORT_DEV=2222 PORT_STG=2223 PORT_PRD=2224
+EXPOSE 2222 2223 2224
+ENTRYPOINT ["/bastion"]

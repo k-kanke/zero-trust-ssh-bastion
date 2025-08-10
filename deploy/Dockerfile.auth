@@ -1,0 +1,11 @@
+# Auth API (mock login for MVP)
+FROM golang:1.22 as build
+WORKDIR /src
+COPY . .
+RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build go build -o /bin/auth ./cmd/auth-api
+
+FROM gcr.io/distroless/base-debian12
+COPY --from=build /bin/auth /auth
+ENV PORT=8080
+EXPOSE 8080
+ENTRYPOINT ["/auth"]

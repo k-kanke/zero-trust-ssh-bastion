@@ -1,0 +1,46 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: zt
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: zt
+    ports: ["5432:5432"]
+  auth:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.auth
+    environment:
+      PORT: 8080
+    ports: ["8080:8080"]
+    volumes:
+      - ../configs:/app/configs:ro
+  signer:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.signer
+    environment:
+      PORT: 8081
+      CA_PRIV_PATH: /secrets/ca_user
+    ports: ["8081:8081"]
+    volumes:
+      - ../secrets:/secrets:ro
+  bastion:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.bastion
+    environment:
+      PORT_DEV: "2222"
+      PORT_STG: "2223"
+      PORT_PRD: "2224"
+      CA_PUB_PATH: /secrets/ca_user.pub
+      TARGET_DEV_HOST: "dev-host:22"
+      TARGET_STG_HOST: "stg-web-1:22"
+      TARGET_PRD_HOST: "prd-web-1:22"
+    ports: ["2222:2222", "2223:2223", "2224:2224"]
+    volumes:
+      - ../configs:/app/configs:ro
+      - ../secrets:/secrets:ro
+    depends_on:
+      - signer
